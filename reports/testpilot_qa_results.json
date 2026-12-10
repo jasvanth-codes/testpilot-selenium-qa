@@ -1,0 +1,248 @@
+{
+  "application": "TestPilot SaaS",
+  "frontend_url": "https://testpilot-v3.netlify.app",
+  "backend_url": "https://testpilot-api-kci4.onrender.com/api",
+  "executed_at_utc": "2026-12-10T11:33:39.762034+00:00",
+  "total_duration_sec": 112.91,
+  "metrics": {
+    "total": 29,
+    "passed": 28,
+    "failed": 1,
+    "skipped": 0,
+    "pass_rate_pct": 96.6
+  },
+  "results": [
+    {
+      "nodeid": "tests/test_01_infra_and_routing.py::TestInfraAndRouting::test_backend_health_and_mongodb",
+      "name": "test_backend_health_and_mongodb",
+      "outcome": "passed",
+      "duration_sec": 0.0,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_01_infra_and_routing.py::TestInfraAndRouting::test_security_headers_and_cors",
+      "name": "test_security_headers_and_cors",
+      "outcome": "passed",
+      "duration_sec": 1.02,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_01_infra_and_routing.py::TestInfraAndRouting::test_spa_direct_route_reloads[/login]",
+      "name": "test_spa_direct_route_reloads[/login]",
+      "outcome": "passed",
+      "duration_sec": 1.22,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_01_infra_and_routing.py::TestInfraAndRouting::test_spa_direct_route_reloads[/reset-password]",
+      "name": "test_spa_direct_route_reloads[/reset-password]",
+      "outcome": "passed",
+      "duration_sec": 1.3,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_01_infra_and_routing.py::TestInfraAndRouting::test_spa_direct_route_reloads[/verify-email]",
+      "name": "test_spa_direct_route_reloads[/verify-email]",
+      "outcome": "passed",
+      "duration_sec": 1.31,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_02_auth_lifecycle.py::TestAuthLifecycle::test_demo_account_login",
+      "name": "test_demo_account_login",
+      "outcome": "passed",
+      "duration_sec": 2.45,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_02_auth_lifecycle.py::TestAuthLifecycle::test_live_registration_and_sign_out",
+      "name": "test_live_registration_and_sign_out",
+      "outcome": "passed",
+      "duration_sec": 4.37,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_02_auth_lifecycle.py::TestAuthLifecycle::test_invalid_login_shows_error_banner",
+      "name": "test_invalid_login_shows_error_banner",
+      "outcome": "passed",
+      "duration_sec": 2.41,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_02_auth_lifecycle.py::TestAuthLifecycle::test_forgot_password_confirmation_notice",
+      "name": "test_forgot_password_confirmation_notice",
+      "outcome": "passed",
+      "duration_sec": 1.36,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_03_projects_and_scan.py::TestProjectsAndScan::test_create_project_and_run_24_point_scan",
+      "name": "test_create_project_and_run_24_point_scan",
+      "outcome": "failed",
+      "duration_sec": 39.36,
+      "error": "tests\\test_03_projects_and_scan.py:29: in test_create_project_and_run_24_point_scan\n    pdf_file = detail.download_and_verify_pdf()\npages\\project_detail_page.py:84: in download_and_verify_pdf\n    self.click(self.EXPORT_PDF_BTN, timeout=15)\npages\\base_page.py:29: in click\n    el = self.wait_clickable(locator, timeout)\npages\\base_page.py:26: in wait_clickable\n    return w.until(EC.element_to_be_clickable(locator))\n.venv\\lib\\site-packages\\selenium\\webdriver\\support\\wait.py:121: in until\n    raise TimeoutException(message, screen, stacktrace)\nE   selenium.common.exceptions.TimeoutException: Message: \nE   Stacktrace:\nE   Symbols not available. Dumping unresolved backtrace:\nE   \t(No symbol) [0x7ff703702c85]\nE   \t(No symbol) [0x7ff703604b20]\nE   \t(No symbol) [0x7ff703474313]\nE   \t(No symbol) [0x7ff703c7fb11]\nE   \t(No symbol) [0x7ff703c7fd6c]\nE   \t(No symbol) [0x7ff703cae117]\nE   \t(No symbol) [0x7ff7034a8551]\nE   \t(No symbol) [0x7ff70348d3f1]\nE   \t(No symbol) [0x7ff70348e723]\nE   \t(No symbol) [0x7ff703b66cdf]\nE   \t(No symbol) [0x7ff703b883b8]\nE   \t(No symbol) [0x7ff703b7ca88]\nE   \t(No symbol) [0x7ff70382aede]\nE   \t(No symbol) [0x7ff703614003]\nE   \t(No symbol) [0x7ff70360ebd4]\nE   \t(No symbol) [0x7ff70360ed64]\nE   \t(No symbol) [0x7ff7035f796c]\nE   \t(No symbol) [0x7ffaf7a1dda7]\nE   \t(No symbol) [0x7ffaf9619c6c]",
+      "screenshot": "D:\\TestPilot-Selenium-QA\\reports\\screenshots\\FAIL_test_create_project_and_run_24_point_scan_20261210_170307.png"
+    },
+    {
+      "nodeid": "tests/test_03_projects_and_scan.py::TestProjectsAndScan::test_ssrf_url_blocking[http://localhost:5000]",
+      "name": "test_ssrf_url_blocking[http://localhost:5000]",
+      "outcome": "passed",
+      "duration_sec": 1.81,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_03_projects_and_scan.py::TestProjectsAndScan::test_ssrf_url_blocking[http://127.0.0.1]",
+      "name": "test_ssrf_url_blocking[http://127.0.0.1]",
+      "outcome": "passed",
+      "duration_sec": 0.95,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/dashboard]",
+      "name": "test_sidebar_route_health_and_zero_errors[/dashboard]",
+      "outcome": "passed",
+      "duration_sec": 0.44,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/projects]",
+      "name": "test_sidebar_route_health_and_zero_errors[/projects]",
+      "outcome": "passed",
+      "duration_sec": 0.42,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/uptime]",
+      "name": "test_sidebar_route_health_and_zero_errors[/uptime]",
+      "outcome": "passed",
+      "duration_sec": 0.42,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/issues]",
+      "name": "test_sidebar_route_health_and_zero_errors[/issues]",
+      "outcome": "passed",
+      "duration_sec": 0.41,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/ai-analyzer]",
+      "name": "test_sidebar_route_health_and_zero_errors[/ai-analyzer]",
+      "outcome": "passed",
+      "duration_sec": 0.42,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/analytics]",
+      "name": "test_sidebar_route_health_and_zero_errors[/analytics]",
+      "outcome": "passed",
+      "duration_sec": 0.4,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/visual-regression]",
+      "name": "test_sidebar_route_health_and_zero_errors[/visual-regression]",
+      "outcome": "passed",
+      "duration_sec": 0.41,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/team]",
+      "name": "test_sidebar_route_health_and_zero_errors[/team]",
+      "outcome": "passed",
+      "duration_sec": 0.55,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/subscription]",
+      "name": "test_sidebar_route_health_and_zero_errors[/subscription]",
+      "outcome": "passed",
+      "duration_sec": 0.41,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_sidebar_route_health_and_zero_errors[/settings]",
+      "name": "test_sidebar_route_health_and_zero_errors[/settings]",
+      "outcome": "passed",
+      "duration_sec": 0.45,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_subscription_plans_and_billing_toggle",
+      "name": "test_subscription_plans_and_billing_toggle",
+      "outcome": "passed",
+      "duration_sec": 1.4,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_04_all_modules.py::TestAllModules::test_settings_controls_rendered",
+      "name": "test_settings_controls_rendered",
+      "outcome": "passed",
+      "duration_sec": 0.7,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_05_responsive_and_cleanup.py::TestResponsiveAndCleanup::test_login_no_horizontal_overflow[desktop_1440x900-1440-900]",
+      "name": "test_login_no_horizontal_overflow[desktop_1440x900-1440-900]",
+      "outcome": "passed",
+      "duration_sec": 0.64,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_05_responsive_and_cleanup.py::TestResponsiveAndCleanup::test_login_no_horizontal_overflow[mobile_390x844-390-844]",
+      "name": "test_login_no_horizontal_overflow[mobile_390x844-390-844]",
+      "outcome": "passed",
+      "duration_sec": 0.9,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_05_responsive_and_cleanup.py::TestResponsiveAndCleanup::test_dashboard_no_horizontal_overflow[desktop_1440x900-1440-900]",
+      "name": "test_dashboard_no_horizontal_overflow[desktop_1440x900-1440-900]",
+      "outcome": "passed",
+      "duration_sec": 0.42,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_05_responsive_and_cleanup.py::TestResponsiveAndCleanup::test_dashboard_no_horizontal_overflow[mobile_390x844-390-844]",
+      "name": "test_dashboard_no_horizontal_overflow[mobile_390x844-390-844]",
+      "outcome": "passed",
+      "duration_sec": 0.56,
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "nodeid": "tests/test_05_responsive_and_cleanup.py::TestResponsiveAndCleanup::test_cleanup_temporary_qa_projects",
+      "name": "test_cleanup_temporary_qa_projects",
+      "outcome": "passed",
+      "duration_sec": 0.4,
+      "error": null,
+      "screenshot": null
+    }
+  ]
+}

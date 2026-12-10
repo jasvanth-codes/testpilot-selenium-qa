@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TestPilot QA Executive Report</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc;
+    --muted: #94a3b8; --pass: #10b981; --fail: #ef4444; --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 28px; }
+  .container { max-width: 1360px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 1.65rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .gh-btn { background: #24292f; color: #fff; border: 1px solid #475569; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .kpi .label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .value { font-size: 2rem; font-weight: 700; margin-top: 6px; }
+  .pass-txt { color: var(--pass); } .fail-txt { color: var(--fail); } .accent-txt { color: var(--accent); }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; }
+  .filter-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  .filter-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 32px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+  th { background: #0b1120; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78rem; }
+  tr:hover { background: rgba(56, 189, 248, 0.05); }
+  .badge { padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.75rem; display: inline-block; }
+  .badge-pass { background: rgba(16, 185, 129, 0.16); color: var(--pass); border: 1px solid rgba(16, 185, 129, 0.4); }
+  .badge-fail { background: rgba(239, 68, 68, 0.16); color: var(--fail); border: 1px solid rgba(239, 68, 68, 0.4); }
+  .mod-pill { background: rgba(148, 163, 184, 0.14); padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; }
+  .defect-tag { background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 0.78rem; }
+  .shot-link { color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .defect-card { background: var(--card); border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .defect-header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .severity-badge { margin-left: auto; background: rgba(245, 158, 11, 0.15); color: #fcd34d; padding: 3px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+  .trace-box { background: #0b1120; color: #fca5a5; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--border); }
+  .no-defects { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); padding: 16px; border-radius: 10px; color: var(--pass); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>TestPilot SaaS — Selenium E2E Executive QA Report</h1>
+      <div class="meta">
+        Frontend: <a href="https://testpilot-v3.netlify.app" target="_blank">https://testpilot-v3.netlify.app</a> |
+        Backend: <a href="https://testpilot-api-kci4.onrender.com/api/health" target="_blank">https://testpilot-api-kci4.onrender.com/api</a> |
+        Executed (UTC): 2026-12-10T11:33:39.762034+00:00
+      </div>
+    </div>
+    <a class="gh-btn" href="https://github.com/new" target="_blank">GitHub Repository &amp; CI/CD Suite</a>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="label">Total Test Cases</div><div class="value">29</div></div>
+    <div class="kpi"><div class="label">Passed</div><div class="value pass-txt">28</div></div>
+    <div class="kpi"><div class="label">Failed / Defects</div><div class="value fail-txt">1</div></div>
+    <div class="kpi"><div class="label">Pass Rate</div><div class="value accent-txt">96.6%</div></div>
+    <div class="kpi"><div class="label">Execution Time</div><div class="value">112.91s</div></div>
+  </section>
+
+  <div class="toolbar">
+    <span>Filter Test Matrix:</span>
+    <button class="filter-btn active" onclick="filterRows('ALL', this)">All (29)</button>
+    <button class="filter-btn" onclick="filterRows('PASS', this)">Passed (28)</button>
+    <button class="filter-btn" onclick="filterRows('FAIL', this)">Failed (1)</button>
+  </div>
+
+  <table id="tcTable">
+    <thead>
+      <tr>
+        <th>Test Case ID</th>
+        <th>Module</th>
+        <th>Test Scenario</th>
+        <th>Status</th>
+        <th>Duration</th>
+        <th>Defect ID &amp; Summary</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr data-status="PASS">
+            <td><strong>TC-01</strong></td>
+            <td><span class="mod-pill">Infrastructure</span></td>
+            <td>Verify Render backend /api/health returns 200 OK &amp; MongoDB dbState=connected</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.00s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-02</strong></td>
+            <td><span class="mod-pill">Security &amp; CORS</span></td>
+            <td>Verify CORS Allow-Origin policy and Netlify security headers</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.02s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-03</strong></td>
+            <td><span class="mod-pill">SPA Routing</span></td>
+            <td>Verify direct reload on /login renders SPA without 404</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.22s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-04</strong></td>
+            <td><span class="mod-pill">SPA Routing</span></td>
+            <td>Verify direct reload on /reset-password renders SPA without 404</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.30s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-05</strong></td>
+            <td><span class="mod-pill">SPA Routing</span></td>
+            <td>Verify direct reload on /verify-email renders SPA without 404</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.31s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-06</strong></td>
+            <td><span class="mod-pill">Authentication</span></td>
+            <td>1-click &#x27;Continue with Demo Account&#x27; redirects to /dashboard</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>2.45s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-07</strong></td>
+            <td><span class="mod-pill">Authentication</span></td>
+            <td>Register new QA user -&gt; /dashboard -&gt; Sign Out -&gt; /login</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>4.37s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-08</strong></td>
+            <td><span class="mod-pill">Authentication</span></td>
+            <td>Invalid credentials display error alert banner on /login</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>2.41s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-09</strong></td>
+            <td><span class="mod-pill">Authentication</span></td>
+            <td>Forgot Password flow submits recovery email &amp; shows confirmation notice</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.36s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="FAIL">
+            <td><strong>TC-10</strong></td>
+            <td><span class="mod-pill">Scan Engine</span></td>
+            <td>Create project (SauceDemo), run 24-point scan, verify Desktop/Mobile visuals &amp; PDF export</td>
+            <td><span class="badge badge-fail">FAIL</span></td>
+            <td>39.36s</td>
+            <td><span class="defect-tag">DEF-10</span> E   selenium.common.exceptions.TimeoutException: Message:</td>
+            <td><a href="screenshots/FAIL_test_create_project_and_run_24_point_scan_20261210_170307.png" target="_blank" class="shot-link">View Screenshot</a></td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-11</strong></td>
+            <td><span class="mod-pill">Security (SSRF)</span></td>
+            <td>Block internal localhost URL (http://localhost:5000) during project creation</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.81s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-12</strong></td>
+            <td><span class="mod-pill">Security (SSRF)</span></td>
+            <td>Block loopback IP URL (http://127.0.0.1) during project creation</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.95s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-13</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /dashboard with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.44s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-14</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /projects with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.42s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-15</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /uptime with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.42s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-16</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /issues with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.41s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-17</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /ai-analyzer with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.42s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-18</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /analytics with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.40s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-19</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /visual-regression with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.41s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-20</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /team with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.55s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-21</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /subscription with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.41s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-22</strong></td>
+            <td><span class="mod-pill">Core Modules</span></td>
+            <td>Load /settings with zero SEVERE console errors &amp; zero HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.45s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-23</strong></td>
+            <td><span class="mod-pill">Billing UI</span></td>
+            <td>Verify /subscription pricing cards render and Monthly/Annual toggle updates UI</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.40s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-24</strong></td>
+            <td><span class="mod-pill">Settings UI</span></td>
+            <td>Verify /settings interactive configuration inputs and switches render</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.70s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-25</strong></td>
+            <td><span class="mod-pill">Responsive</span></td>
+            <td>Verify zero horizontal overflow on /login at Desktop (1440x900)</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.64s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-26</strong></td>
+            <td><span class="mod-pill">Responsive</span></td>
+            <td>Verify zero horizontal overflow on /login at Mobile (390x844)</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.90s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-27</strong></td>
+            <td><span class="mod-pill">Responsive</span></td>
+            <td>Verify zero horizontal overflow on /dashboard at Desktop (1440x900)</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.42s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-28</strong></td>
+            <td><span class="mod-pill">Responsive</span></td>
+            <td>Verify zero horizontal overflow on /dashboard at Mobile (390x844)</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.56s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+        <tr data-status="PASS">
+            <td><strong>TC-29</strong></td>
+            <td><span class="mod-pill">Housekeeping</span></td>
+            <td>Delete temporary &#x27;QA &#x27; projects created during E2E test execution</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>0.40s</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+        
+    </tbody>
+  </table>
+
+  <h2>Defect Log &amp; Root Cause Trace</h2>
+  
+            <div class="defect-card">
+                <div class="defect-header">
+                    <span class="defect-tag">DEF-10</span>
+                    <strong>TC-10 — Create project (SauceDemo), run 24-point scan, verify Desktop/Mobile visuals &amp; PDF export</strong>
+                    <span class="severity-badge">Severity: Medium | Priority: P2</span>
+                </div>
+                <p><strong>Module:</strong> Scan Engine | <strong>Test Function:</strong> <code>test_create_project_and_run_24_point_scan</code></p>
+                <pre class="trace-box">tests\test_03_projects_and_scan.py:29: in test_create_project_and_run_24_point_scan
+    pdf_file = detail.download_and_verify_pdf()
+pages\project_detail_page.py:84: in download_and_verify_pdf
+    self.click(self.EXPORT_PDF_BTN, timeout=15)
+pages\base_page.py:29: in click
+    el = self.wait_clickable(locator, timeout)
+pages\base_page.py:26: in wait_clickable
+    return w.until(EC.element_to_be_clickable(locator))
+.venv\lib\site-packages\selenium\webdriver\support\wait.py:121: in until
+    raise TimeoutException(message, screen, stacktrace)
+E   selenium.common.exceptions.TimeoutException: Message: 
+E   Stacktrace:
+E   Symbols not available. Dumping unresolved backtrace:
+E   	(No symbol) [0x7ff703702c85]
+E   	(No symbol) [0x7ff703604b20]
+E   	(No symbol) [0x7ff703474313]
+E   	(No symbol) [0x7ff703c7fb11]
+E   	(No symbol) [0x7ff703c7fd6c]
+E   	(No symbol) [0x7ff703cae117]
+E   	(No symbol) [0x7ff7034a8551]
+E   	(No symbol) [0x7ff70348d3f1]
+E   	(No symbol) [0x7ff70348e723]
+E   	(No symbol) [0x7ff703b66cdf]
+E   	(No symbol) [0x7ff703b883b8]
+E   	(No symbol) [0x7ff703b7ca88]
+E   	(No symbol) [0x7ff70382aede]
+E   	(No symbol) [0x7ff703614003]
+E   	(No symbol) [0x7ff70360ebd4]
+E   	(No symb</pre>
+                <div class="defect-footer"><a href="screenshots/FAIL_test_create_project_and_run_24_point_scan_20261210_170307.png" target="_blank" class="shot-link">View Screenshot</a></div>
+            </div>
+            
+</div>
+
+<script>
+function filterRows(status, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#tcTable tbody tr').forEach(tr => {
+    tr.style.display = (status === 'ALL' || tr.dataset.status === status) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
